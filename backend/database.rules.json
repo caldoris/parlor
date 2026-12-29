@@ -1,0 +1,109 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "parlor-rooms": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null && ((!data.exists() && newData.child('hostUuid').val() === auth.uid) || data.child('hostUuid').val() === auth.uid || data.child('guestUuid').val() === auth.uid || data.child('u0').val() === auth.uid || data.child('u1').val() === auth.uid || data.child('u2').val() === auth.uid || data.child('u3').val() === auth.uid || data.child('u4').val() === auth.uid || data.child('u5').val() === auth.uid || data.child('u6').val() === auth.uid || data.child('u7').val() === auth.uid || (data.child('guestUuid').val() === '' && newData.child('guestUuid').val() === auth.uid && !root.child('parlor-bans').child($code).child(auth.uid).exists()) || (data.child('u0').val() === '' && newData.child('u0').val() === auth.uid && !root.child('parlor-bans').child($code).child(auth.uid).exists()) || (data.child('u1').val() === '' && newData.child('u1').val() === auth.uid && !root.child('parlor-bans').child($code).child(auth.uid).exists()) || (data.child('u2').val() === '' && newData.child('u2').val() === auth.uid && !root.child('parlor-bans').child($code).child(auth.uid).exists()) || (data.child('u3').val() === '' && newData.child('u3').val() === auth.uid && !root.child('parlor-bans').child($code).child(auth.uid).exists()) || (data.child('u4').val() === '' && newData.child('u4').val() === auth.uid && !root.child('parlor-bans').child($code).child(auth.uid).exists()) || (data.child('u5').val() === '' && newData.child('u5').val() === auth.uid && !root.child('parlor-bans').child($code).child(auth.uid).exists()) || (data.child('u6').val() === '' && newData.child('u6').val() === auth.uid && !root.child('parlor-bans').child($code).child(auth.uid).exists()) || (data.child('u7').val() === '' && newData.child('u7').val() === auth.uid && !root.child('parlor-bans').child($code).child(auth.uid).exists()))",
+        ".validate": "newData.hasChildren(['game', 'host', 'hostUuid'])",
+        "game": {
+          ".validate": "newData.isString() && newData.val().length <= 20"
+        },
+        "host": {
+          ".validate": "newData.isString() && newData.val().length <= 32"
+        },
+        "hostUuid": {
+          ".validate": "newData.isString() && newData.val().length <= 40 && (!data.exists() || data.val() === newData.val() || newData.val() === auth.uid || data.val() === auth.uid)"
+        },
+        "u0": {
+          ".validate": "newData.isString() && (newData.val() === '' || newData.val() === auth.uid)"
+        },
+        "guest": {
+          ".validate": "newData.isString() && newData.val().length <= 32"
+        },
+        "guestUuid": {
+          ".validate": "newData.isString() && (newData.val() === '' || newData.val() === auth.uid)"
+        },
+        "u1": {
+          ".validate": "newData.isString() && (newData.val() === '' || newData.val() === auth.uid)"
+        },
+        "u2": {
+          ".validate": "newData.isString() && (newData.val() === '' || newData.val() === auth.uid)"
+        },
+        "u3": {
+          ".validate": "newData.isString() && (newData.val() === '' || newData.val() === auth.uid)"
+        },
+        "u4": {
+          ".validate": "newData.isString() && (newData.val() === '' || newData.val() === auth.uid)"
+        },
+        "u5": {
+          ".validate": "newData.isString() && (newData.val() === '' || newData.val() === auth.uid)"
+        },
+        "u6": {
+          ".validate": "newData.isString() && (newData.val() === '' || newData.val() === auth.uid)"
+        },
+        "u7": {
+          ".validate": "newData.isString() && (newData.val() === '' || newData.val() === auth.uid)"
+        },
+        "$other": {
+          ".validate": "(newData.isString() && newData.val().length <= 200) || newData.isNumber() || newData.isBoolean()"
+        }
+      }
+    },
+    "parlor-bank": {
+      ".read": false,
+      ".write": false
+    },
+    "parlor-bans": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null && root.child('parlor-rooms').child($code).child('hostUuid').val() === auth.uid",
+        "$uuid": {
+          ".validate": "newData.isBoolean()"
+        }
+      }
+    },
+    "parlor-art": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null && (root.child('parlor-rooms').child($code).child('u0').val() === auth.uid || root.child('parlor-rooms').child($code).child('u1').val() === auth.uid || root.child('parlor-rooms').child($code).child('u2').val() === auth.uid || root.child('parlor-rooms').child($code).child('u3').val() === auth.uid || root.child('parlor-rooms').child($code).child('u4').val() === auth.uid || root.child('parlor-rooms').child($code).child('u5').val() === auth.uid || root.child('parlor-rooms').child($code).child('u6').val() === auth.uid || root.child('parlor-rooms').child($code).child('u7').val() === auth.uid)",
+        "$page": {
+          "$field": {
+            ".validate": "(newData.isString() && newData.val().length <= 200) || newData.isNumber()"
+          }
+        }
+      }
+    },
+    "parlor-games": {
+      "$code": {
+        ".read": "auth != null && root.child('parlor-rooms').child($code).exists()",
+        ".write": false
+      }
+    },
+    "parlor-priv": {
+      "$code": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": false
+        }
+      }
+    },
+    "parlor-secret": {
+      ".read": false,
+      ".write": false
+    },
+    "parlor-bank-table": {
+      ".read": false,
+      ".write": false
+    },
+    "parlor-bank-poker": {
+      ".read": false,
+      ".write": false
+    },
+    "parlor-owed": {
+      ".read": false,
+      ".write": false
+    }
+  }
+}

@@ -1,0 +1,17 @@
+parlor-firebase.properties
+.firebaserc
+*serviceAccount*.json
+*service-account*.json
+*firebase-adminsdk*.json
+.env
+.env.*
+.vercel/
+node_modules/
+build/
+out/
+run/
+.gradle/
+.idea/
+*.iml
+*.log
+*.class

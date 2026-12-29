@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "parlor",
+  "version": "${version}",
+  "name": "Parlor",
+  "description": "A collection of games you can play from chat with /parlor: Worm, Blackjack, Poker, Chess and more, some of them multiplayer.",
+  "authors": [
+    "Caldoris"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/parlor/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "caldoris.parlor.ParlorMain"
+    ],
+    "client": [
+      "caldoris.parlor.ParlorClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "fabric-api": "*",
+    "minecraft": "~26.3",
+    "java": ">=25"
+  }
+}
